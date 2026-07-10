@@ -1,0 +1,20 @@
+{
+  "actorSpecification": 1,
+  "name": "1stdibs-scraper",
+  "title": "1stdibs Scraper",
+  "description": "Scrape data from 1stdibs.",
+  "version": "0.0",
+  "meta": {
+    "templateId": "ts-crawlee-playwright"
+  },
+  "input": "../input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "pricing": {
+    "pricingModel": "PAY_PER_EVENT",
+    "pricePerEventUsd": 0.002
+  },
+  "storages": {
+    "dataset": "../dataset_schema.json"
+  },
+  "output": "./output_schema.json"
+}
