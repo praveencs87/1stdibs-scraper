@@ -14,7 +14,7 @@
     "pricePerEventUsd": 0.002
   },
   "storages": {
-    "dataset": "../dataset_schema.json"
+    "dataset": "./dataset_schema.json"
   },
   "output": "./output_schema.json"
 }
