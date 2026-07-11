@@ -4,7 +4,7 @@ import { CheerioCrawler } from 'crawlee';
 await Actor.init();
 
 const input = await Actor.getInput() || {};
-const { searchQueries = [], maxItems = 50, proxyConfig } = input;
+const { startUrls = [], maxItems = 50, proxyConfig } = input;
 
 const proxyConfiguration = await Actor.createProxyConfiguration(proxyConfig);
 
@@ -20,7 +20,6 @@ const crawler = new CheerioCrawler({
             const title = $('title').text();
             log.info('Page title: ' + title);
             
-            // Wait, their search results might be rendered via React and present in __NEXT_DATA__ or similar script tag!
             const links = await enqueueLinks({
                 selector: 'a[href*="/id-"]',
                 label: 'DETAIL_PAGE',
@@ -58,14 +57,15 @@ const crawler = new CheerioCrawler({
 
 const initialRequests = [];
 
-if (searchQueries && searchQueries.length > 0) {
-    for (const query of searchQueries) {
+if (startUrls && startUrls.length > 0) {
+    for (const req of startUrls) {
         initialRequests.push({
-            url: `https://www.1stdibs.com/search/?q=${encodeURIComponent(query)}`,
+            url: typeof req === 'string' ? req : req.url,
             label: 'SEARCH_PAGE'
         });
     }
 } else {
+    log.warning('No startUrls provided. Using default.');
     initialRequests.push({
         url: 'https://www.1stdibs.com/furniture/',
         label: 'SEARCH_PAGE'
